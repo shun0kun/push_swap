@@ -1,9 +1,9 @@
 #include "../headers/push_swap.h"
 
-int	is_safe(char *s, int is_minus)
+int	is_safe(const char *s, int is_minus)
 {
-	char	*int_limit;
-	int	i;
+	const char	*int_limit;
+	int			i;
 
 	if (is_minus)
 		int_limit = "2147483648";
@@ -18,7 +18,7 @@ int	is_safe(char *s, int is_minus)
 		return (1);
 }
 
-int	is_int(char *s)
+int	is_int(const char *s)
 {
 	int	is_minus;
 	int	count;
@@ -30,12 +30,10 @@ int	is_int(char *s)
 		is_minus = 1;
 		s++;
 	}
-	while (s[count])
-	{
-		if (s[count] < '0' || s[count] > '9')
-			return (0);
+	while (s[count] >= '0' && s[count] <= '9')
 		count++;
-	}
+	if (s[count] != '\0' || count == 0)
+		return (0);
 	if (count < 10 || (count == 10 && is_safe(s, is_minus)))
 		return (1);
 	else
@@ -47,7 +45,7 @@ void	convert_argv_to_int(char **argv, int size, int *out)
 	int	i;
 
 	i = 0;
-	while (argv[i])
+	while (i < size)
 	{
 		out[i] = ft_atoi(argv[i]);
 		i++;
@@ -79,7 +77,7 @@ int	parse_argv_into_ints(char **argv, int size, int *out)
 	int	i;
 
 	i = 0;
-	while (argv[i])
+	while (i < size)
 	{
 		if (!is_int(argv[i]))
 			return (0);

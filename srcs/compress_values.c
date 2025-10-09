@@ -12,20 +12,20 @@ void	init_idx(int *idx, int size)
 	}
 }
 
-void	sort_idx_by_a(int *a, int *idx, int size)
+void	sort_idx_by_a(t_stack a, int *idx)
 {
 	int	i;
 	int	n;
 	int	tmp;
 
 	i = 0;
-	n = size;
+	n = a.size;
 	while (n > 1)
 	{
 		i = 0;
 		while (i + 1 < n)
 		{
-			if (a[idx[i]] > a[idx[i + 1]])
+			if (a.arr[idx[i]] > a.arr[idx[i + 1]])
 			{
 				tmp = idx[i];
 				idx[i] = idx[i + 1];
@@ -37,20 +37,20 @@ void	sort_idx_by_a(int *a, int *idx, int size)
 	}
 }
 
-int	compress_values(int	*a, int size)
+int	compress_values(t_stack a)
 {
 	int	*idx;
 	int	i;
 
-	idx = malloc(sizeof(int) * size);
+	idx = malloc(sizeof(int) * a.size);
 	if (!idx)
 		return (0);
-	init_idx(idx, size);
-	sort_idx_by_a(a, idx, size);
+	init_idx(idx, a.size);
+	sort_idx_by_a(a, idx);
 	i = 0;
-	while (i < size)
+	while (i < a.size)
 	{
-		a[idx[i]] = i;
+		a.arr[idx[i]] = i;
 		i++;
 	}
 	free(idx);
