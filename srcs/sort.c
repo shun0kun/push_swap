@@ -12,49 +12,57 @@ int	get_bit_length(int n)
 	return (len);
 }
 
-// void	push()
-// {
+void	short_cut(t_stack *a, t_stack *b, int bits)
+{
+	if (a->size == 1)
+		return ;
+	else if ()
+}
 
-// }
+void	do_it(t_stack *a, t_stack *b, int bits)
+{
+	int	i;
+	int	size_cp;
 
-// void	return_them()
-// {
-
-// }
+	i = 0;
+	size_cp = a->size;
+	while (i < size_cp)
+	{
+		if (!((unsigned)a->arr[0] >> bits & 1))
+			pb(a, b);
+		else
+			ra(a);
+		i++;
+	}
+	i = 0;
+	size_cp = b->size;
+	while (i < size_cp)
+	{
+		pa(a, b);
+		i++;
+	}
+}
 
 int	sort(t_stack a)
 {
 	t_stack	b;
 	int		max_bits;
 	int		bits;
-	int		i;
-	int		size_cp;
 
 	b.arr = malloc(sizeof(int) * a.size);
 	if (!b.arr)
 		return (0);
 	b.size = 0;
 	max_bits = get_bit_length(a.size - 1);
+	if (a.size <= 6)
+	{
+		short_cut(&a, &b, max_bits);
+		return (1);
+	}
 	bits = 0;
 	while (bits < max_bits)
 	{
-		i = 0;
-		size_cp = a.size;
-		while (i < size_cp)
-		{
-			if (!((unsigned)a.arr[0] >> bits & 1))
-				pb(&a, &b);
-			else
-				ra(&a);
-			i++;
-		}
-		i = 0;
-		size_cp = b.size;
-		while (i < size_cp)
-		{
-			pa(&a, &b);
-			i++;
-		}
+		do_it(&a, &b, bits);
 		bits++;
 	}
 	free(b.arr);
